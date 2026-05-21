@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Efímero Society — Elevated Frequencies · Plan de Marketing Integral</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+  :root {
+    --black: #0a0a0a;
+    --dark: #1a1a1a;
+    --mid: #3a3a3a;
+    --muted: #6b6b6b;
+    --light: #a0a0a0;
+    --border: #e0e0e0;
+    --bg: #f8f7f5;
+    --white: #ffffff;
+    --accent: #2a2a2a;
+    --gold: #b8935a;
+    --gold-light: #f5efe6;
+    --green: #2d6a4f;
+    --green-light: #e8f5ef;
+    --red: #9b2335;
+    --red-light: #fdf0f2;
+    --blue: #1a3a5c;
+    --blue-light: #e8f0f8;
+    --purple: #4a2d6b;
+    --purple-light: #f0eaf8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--dark);
+    background: var(--white);
+    font-weight: 400;
+  }
+
+  /* COVER */
+  .cover {
+    min-height: 100vh;
+    background: var(--black);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 80px;
+    page-break-after: always;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 60%;
+    background: linear-gradient(135deg, transparent 0%, #1a1208 100%);
+    pointer-events: none;
+  }
+  .cover-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+  .cover-top { position: relative; z-index: 1; }
+  .cover-mid { position: relative; z-index: 1; }
+  .cover-bot { position: relative; z-index: 1; }
+  .cover-title {
+    font-size: 72px;
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 40px 0 16px;
+  }
+  .cover-title em {
+    font-style: normal;
+    color: var(--gold);
+  }
+  .cover-subtitle {
+    font-size: 18px;
+    font-weight: 300;
+    color: #999;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .cover-divider {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 48px 0 32px;
+  }
+  .cover-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    max-width: 600px;
+  }
+  .cover-meta-item { }
+  .cover-meta-label {
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #555;
+    margin-bottom: 4px;
+  }
+  .cover-meta-value {
+    font-size: 13px;
+    color: #ccc;
+    font-weight: 400;
+  }
+  .cover-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .cover-brand {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #444;
+  }
+  .cover-page-ref {
+    font-size: 11px;
+    color: #333;
+  }
+
+  /* TOC */
+  .toc-page {
+    padding: 80px;
+    min-height: 100vh;
+    page-break-after: always;
+    background: var(--bg);
+  }
+  .toc-header {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--light);
+    margin-bottom: 60px;
+  }
+  .toc-title {
+    font-size: 32px;
+    font-weight: 300;
+    color: var(--black);
+    margin-bottom: 48px;
+    letter-spacing: -0.01em;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 16px 0;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .toc-item-left { display: flex; align-items: baseline; gap: 20px; }
+  .toc-num {
+    font-size: 11px;
+    color: var(--gold);
+    font-weight: 500;
+    width: 24px;
+    flex-shrink: 0;
+  }
+  .toc-name {
+    font-size: 14px;
+    color: var(--dark);
+    font-weight: 400;
+  }
+  .toc-sub {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .toc-dots {
+    flex: 1;
+    border-bottom: 1px dotted var(--border);
+    margin: 0 16px;
+    position: relative;
+    top: -3px;
+  }
+
+  /* SECTIONS */
+  .section {
+    padding: 80px;
+    page-break-inside: avoid;
+  }
+  .section-alt { background: var(--bg); }
+  .section-dark { background: var(--black); color: var(--white); }
+
+  .section-eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+  .section-dark .section-eyebrow { color: var(--gold); }
+
+  .section-title {
+    font-size: 36px;
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    color: var(--black);
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .section-dark .section-title { color: var(--white); }
+
+  .section-subtitle {
+    font-size: 15px;
+    color: var(--muted);
+    font-weight: 400;
+    margin-bottom: 48px;
+  }
+  .section-dark .section-subtitle { color: #666; }
+
+  .divider {
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    margin: 32px 0;
+  }
+
+  /* TEXT */
+  h3 {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--black);
+    margin: 32px 0 12px;
+    letter-spacing: -0.01em;
+  }
+  .section-dark h3 { color: var(--white); }
+  h4 {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--mid);
+    margin: 24px 0 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  p { margin-bottom: 14px; color: var(--mid); font-size: 14px; line-height: 1.75; }
+  .section-dark p { color: #888; }
+  strong { font-weight: 500; color: var(--dark); }
+  .section-dark strong { color: #ccc; }
+
+  /* GRIDS */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 32px 0; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 32px 0; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 32px 0; }
+
+  /* CARDS */
+  .card {
+    background: var(--white);
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    padding: 28px;
+  }
+  .card-alt { background: var(--bg); border: 0.5px solid var(--border); border-radius: 8px; padding: 28px; }
+  .card-dark { background: #111; border: 0.5px solid #2a2a2a; border-radius: 8px; padding: 28px; }
+  .card-gold { background: var(--gold-light); border: 0.5px solid #d4b07a; border-radius: 8px; padding: 28px; }
+  .card-green { background: var(--green-light); border: 0.5px solid #a3d4b8; border-radius: 8px; padding: 28px; }
+  .card-red-bg { background: var(--red-light); border: 0.5px solid #daa0a8; border-radius: 8px; padding: 28px; }
+
+  .card-label {
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--light);
+    margin-bottom: 8px;
+  }
+  .card-title { font-size: 15px; font-weight: 500; color: var(--black); margin-bottom: 12px; }
+  .card-body { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+  /* METRIC CARDS */
+  .metric { background: var(--bg); border-radius: 8px; padding: 24px; }
+  .metric-label { font-size: 11px; color: var(--light); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+  .metric-value { font-size: 28px; font-weight: 300; color: var(--black); letter-spacing: -0.02em; line-height: 1; }
+  .metric-sub { font-size: 11px; color: var(--muted); margin-top: 6px; }
+  .metric-dark { background: #111; }
+  .metric-dark .metric-label { color: #444; }
+  .metric-dark .metric-value { color: var(--white); }
+  .metric-dark .metric-sub { color: #555; }
+  .metric-gold .metric-value { color: var(--gold); }
+
+  /* TABLES */
+  table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 13px; }
+  th {
+    text-align: left;
+    font-weight: 500;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--light);
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 12px 16px;
+    border-bottom: 0.5px solid var(--border);
+    color: var(--mid);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  .td-strong { font-weight: 500; color: var(--dark); }
+  .table-dark th { color: #444; border-bottom-color: #2a2a2a; }
+  .table-dark td { color: #888; border-bottom-color: #1e1e1e; }
+
+  /* TAGS */
+  .tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    padding: 3px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+  }
+  .tag-gold { background: var(--gold-light); color: #7a5c2a; }
+  .tag-green { background: var(--green-light); color: var(--green); }
+  .tag-red { background: var(--red-light); color: var(--red); }
+  .tag-blue { background: var(--blue-light); color: var(--blue); }
+  .tag-purple { background: var(--purple-light); color: var(--purple); }
+  .tag-dark { background: #1e1e1e; color: #888; }
+
+  /* LISTS */
+  .list-check { list-style: none; padding: 0; }
+  .list-check li {
+    padding: 8px 0 8px 24px;
+    position: relative;
+    font-size: 13px;
+    color: var(--mid);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .list-check li:last-child { border-bottom: none; }
+  .list-check li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 12px;
+  }
+
+  /* BAR CHARTS */
+  .bar-row { margin: 10px 0; }
+  .bar-header { display: flex; justify-content: space-between; font-size: 12px; color: var(--mid); margin-bottom: 5px; }
+  .bar-header strong { color: var(--dark); font-weight: 500; }
+  .bar-track { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 3px; }
+  .bar-gold { background: var(--gold); }
+  .bar-green { background: var(--green); }
+  .bar-blue { background: #3266ad; }
+  .bar-red { background: var(--red); }
+
+  /* REVENUE TABLE */
+  .rev-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 0.5px solid var(--border);
+    font-size: 13px;
+  }
+  .rev-row:last-child { border-bottom: none; }
+  .rev-label { color: var(--muted); }
+  .rev-val { font-weight: 500; color: var(--dark); }
+  .rev-total { font-size: 24px; font-weight: 300; color: var(--black); }
+
+  /* SWOT */
+  .swot { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin: 32px 0; }
+  .swot-cell { padding: 28px; }
+  .swot-f { background: var(--green-light); }
+  .swot-d { background: var(--red-light); }
+  .swot-o { background: var(--blue-light); }
+  .swot-a { background: #faf5e4; }
+  .swot-label { font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 600; margin-bottom: 16px; }
+  .swot-f .swot-label { color: var(--green); }
+  .swot-d .swot-label { color: var(--red); }
+  .swot-o .swot-label { color: var(--blue); }
+  .swot-a .swot-label { color: #7a6020; }
+  .swot-item { font-size: 12px; color: var(--mid); padding: 5px 0; border-bottom: 0.5px solid rgba(0,0,0,0.06); }
+  .swot-item:last-child { border-bottom: none; }
+
+  /* PERSONA */
+  .persona-header {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    margin-bottom: 28px;
+  }
+  .persona-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 300;
+    flex-shrink: 0;
+  }
+  .avatar-pink { background: #fce4ec; color: #880e4f; }
+  .avatar-blue { background: var(--blue-light); color: var(--blue); }
+  .avatar-purple { background: var(--purple-light); color: var(--purple); }
+
+  /* JOURNEY */
+  .journey { display: flex; gap: 0; margin: 24px 0; overflow: hidden; border-radius: 6px; }
+  .journey-step { flex: 1; padding: 20px 16px; text-align: center; }
+  .journey-step:nth-child(1) { background: #f0f0ee; }
+  .journey-step:nth-child(2) { background: #e8e8e4; }
+  .journey-step:nth-child(3) { background: #deded8; }
+  .journey-step:nth-child(4) { background: #d4d4cc; }
+  .journey-step:nth-child(5) { background: #cacac0; }
+  .journey-label { font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .journey-title { font-size: 12px; font-weight: 500; color: var(--dark); margin-bottom: 6px; }
+  .journey-body { font-size: 11px; color: var(--muted); line-height: 1.5; }
+
+  /* TIMELINE / GANTT */
+  .gantt { margin: 32px 0; }
+  .gantt-row { display: grid; grid-template-columns: 180px 1fr; gap: 16px; margin-bottom: 12px; align-items: center; }
+  .gantt-label { font-size: 12px; color: var(--mid); }
+  .gantt-track { height: 28px; background: var(--bg); border-radius: 4px; position: relative; display: flex; align-items: center; }
+  .gantt-bar { height: 100%; border-radius: 4px; display: flex; align-items: center; padding: 0 10px; font-size: 10px; font-weight: 500; color: white; position: absolute; }
+  .gantt-phase-1 { background: #2d6a4f; }
+  .gantt-phase-2 { background: #b8935a; }
+  .gantt-phase-3 { background: #4a2d6b; }
+  .gantt-weeks { display: grid; grid-template-columns: 180px 1fr; gap: 16px; margin-bottom: 8px; }
+  .gantt-week-labels { display: flex; justify-content: space-between; }
+  .gantt-week-label { font-size: 9px; color: var(--light); text-align: center; width: 8.33%; }
+
+  /* PRICING COMPARISON */
+  .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 32px 0; }
+  .compare-card { border-radius: 8px; padding: 28px; }
+  .compare-bad { background: var(--red-light); border: 1px solid #daa0a8; }
+  .compare-good { background: var(--green-light); border: 1px solid #a3d4b8; }
+  .compare-title { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 16px; }
+  .compare-bad .compare-title { color: var(--red); }
+  .compare-good .compare-title { color: var(--green); }
+  .compare-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 0.5px solid rgba(0,0,0,0.06); font-size: 12px; }
+  .compare-row:last-child { border-bottom: none; }
+
+  /* STACKED BAR */
+  .stack-bar { height: 32px; display: flex; border-radius: 6px; overflow: hidden; margin: 12px 0; }
+  .stack-seg { display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 500; color: white; transition: width 0.3s; }
+
+  /* KPI TABLE */
+  .kpi-table { margin: 24px 0; }
+  .kpi-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 0; border-bottom: 0.5px solid var(--border); }
+  .kpi-row.header { background: var(--bg); }
+  .kpi-cell { padding: 12px 16px; font-size: 12px; color: var(--mid); }
+  .kpi-row.header .kpi-cell { font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--light); }
+  .kpi-cell.strong { font-weight: 500; color: var(--dark); }
+
+  /* BUDGET DONUT */
+  .budget-rows { margin: 24px 0; }
+  .budget-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .budget-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+  .budget-name { font-size: 13px; color: var(--mid); flex: 1; }
+  .budget-bar-track { width: 160px; height: 4px; background: var(--border); border-radius: 2px; }
+  .budget-bar-fill { height: 100%; border-radius: 2px; }
+  .budget-amount { font-size: 13px; font-weight: 500; color: var(--dark); width: 60px; text-align: right; }
+  .budget-pct { font-size: 11px; color: var(--light); width: 32px; text-align: right; }
+
+  /* PRINT */
+  @media print {
+    .cover { page-break-after: always; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .toc-page { page-break-after: always; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .page-break { page-break-before: always; }
+    body { font-size: 12px; }
+  }
+
+  @media (max-width: 768px) {
+    .cover { padding: 40px; }
+    .cover-title { font-size: 40px; }
+    .cover-meta { grid-template-columns: 1fr; gap: 20px; }
+    .section { padding: 40px 24px; }
+    .grid2, .grid3, .grid4 { grid-template-columns: 1fr; }
+    .swot { grid-template-columns: 1fr; }
+    .compare-grid { grid-template-columns: 1fr; }
+    .kpi-row { grid-template-columns: 1fr 1fr; }
+    .gantt-row { grid-template-columns: 1fr; }
+    .journey { flex-direction: column; }
+    .toc-page { padding: 40px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════ COVER ═══════════════════════════════ -->
+<div class="cover">
+  <div class="cover-top">
+    <div class="cover-eyebrow">Plan de marketing integral · 2026</div>
+  </div>
+  <div class="cover-mid">
+    <div class="cover-title">Efímero<br><em>Society</em></div>
+    <div class="cover-subtitle">Elevated Frequencies</div>
+    <div class="cover-divider"></div>
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <div class="cover-meta-label">Venue</div>
+        <div class="cover-meta-value">Los Amantes, Madrid</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="cover-meta-label">Horario</div>
+        <div class="cover-meta-value">17:00 – 23:00</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="cover-meta-label">Formato</div>
+        <div class="cover-meta-value">Serie recurrente</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="cover-meta-label">Género musical</div>
+        <div class="cover-meta-value">House / Tech House</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="cover-meta-label">Presupuesto mktg</div>
+        <div class="cover-meta-value">&lt; €3.000 / mes</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="cover-meta-label">Horizonte</div>
+        <div class="cover-meta-value">12 semanas</div>
+      </div>
+    </div>
+  </div>
+  <div class="cover-footer">
+    <div class="cover-brand">Efímero Society · Estrategia &amp; Marketing</div>
+    <div class="cover-page-ref" style="color:#222;">Confidencial</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ TOC ═══════════════════════════════ -->
+<div class="toc-page">
+  <div class="toc-header">Efímero Society — Elevated Frequencies</div>
+  <div class="toc-title">Índice del plan</div>
+  <div class="toc-item">
+    <div class="toc-item-left">
+      <span class="toc-num">01</span>
+      <div><div class="toc-name">Estudio de mercado</div><div class="toc-sub">Tendencias, DAFO, benchmarking, geolocalización</div></div>
+    </div>
+    <div class="toc-dots"></div>
+  </div>
+  <div class="toc-item">
+    <div class="toc-item-left">
+      <span class="toc-num">02</span>
+      <div><div class="toc-name">Buyer personas</div><div class="toc-sub">The Social Diner · The Elevated Alpha · The House Purist</div></div>
+    </div>
+    <div class="toc-dots"></div>
+  </div>
+  <div class="toc-item">
+    <div class="toc-item-left">
+      <span class="toc-num">03</span>
+      <div><div class="toc-name">Sweet spot</div><div class="toc-sub">Propuesta única de valor · Por qué Efímero es irreemplazable</div></div>
+    </div>
+    <div class="toc-dots"></div>
+  </div>
+  <div class="toc-item">
+    <div class="toc-item-left">
+      <span class="toc-num">04</span>
+      <div><div class="toc-name">Estrategia de marketing</div><div class="toc-sub">SEO · CRM · Partnerships · Social · Paid · Experiencial</div></div>
+    </div>
+    <div class="toc-dots"></div>
+  </div>
+  <div class="toc-item">
+    <div class="toc-item-left">
+      <span class="toc-num">05</span>
+      <div><div class="toc-name">KPIs y performance</div><div class="toc-sub">Forecast por fase · Métricas de advertising</div></div>
+    </div>
+    <div class="toc-dots"></div>
+  </div>
+  <div class="toc-item">
+    <div class="toc-item-left">
+      <span class="toc-num">06</span>
+      <div><div class="toc-name">Modelo económico</div><div class="toc-sub">Pricing · Revenue por segmento · ROI · Break-even</div></div>
+    </div>
+    <div class="toc-dots"></div>
+  </div>
+  <div class="toc-item">
+    <div class="toc-item-left">
+      <span class="toc-num">07</span>
+      <div><div class="toc-name">Cronograma 12 semanas</div><div class="toc-sub">Awareness → Growth → Consolidation</div></div>
+    </div>
+    <div class="toc-dots"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ BLOQUE 1: MERCADO ═══════════════════════════════ -->
+<div class="section section-alt page-break">
+  <div class="section-eyebrow">Bloque 01</div>
+  <div class="section-title">Estudio de mercado</div>
+  <div class="section-subtitle">Tendencias 2025–2026 · Benchmarking · DAFO · Geolocalización Madrid</div>
+
+  <div class="grid4">
+    <div class="metric metric-gold">
+      <div class="metric-label">Crecimiento tardeo</div>
+      <div class="metric-value">+38%</div>
+      <div class="metric-sub">Interanual en España</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Ocio vespertino</div>
+      <div class="metric-value">+14–16%</div>
+      <div class="metric-sub">Ocupación tarde 2024–25</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Revenue ocio Madrid</div>
+      <div class="metric-value">€120M+</div>
+      <div class="metric-sub">Anuales en nightlife</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Gen Z desplazamiento</div>
+      <div class="metric-value">40%</div>
+      <div class="metric-sub">Ha adelantado su socialización</div>
+    </div>
+  </div>
+
+  <h3>El macro-contexto favorece al formato</h3>
+  <p>Madrid es la ciudad <strong>#1 del mundo en vida nocturna</strong> junto a Berlín y Londres. Sin embargo, la industria atraviesa una transformación profunda: solo el <strong>26% de los jóvenes</strong> sale de fiesta regularmente (frente al 70%+ de hace una década) y el tardeo ya no es un aperitivo de la noche — es la fiesta en sí misma. El consumo se ha desplazado al horario de tarde, y el <strong>43% de los 18–29 años</strong> planea aumentar su consumo de cócteles en horario diurno.</p>
+  <p>Brunch Electronik Madrid atrajo <strong>28.000+ personas en solo dos fines de semana</strong> en primavera 2025, con sold outs de Keinemusik, Maceo Plex y Anyma. La demanda de electrónica diurna existe — el formato indoor semanal para satisfacerla, aún no.</p>
+
+  <h3>Benchmarking competitivo</h3>
+  <div class="grid3">
+    <div class="card">
+      <div class="card-label">Referente principal</div>
+      <div class="card-title">Brunch Electronik</div>
+      <div class="card-body">Outdoor, esporádico, masivo. Valida la demanda pero no cubre el hueco semanal indoor. 28.000 pax en 2 weekends en Madrid 2025.</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Competidor más cercano</div>
+      <div class="card-title">Tortilla (Viso Social Club)</div>
+      <div class="card-body">Electrónica + gastronomía + arte los sábados 18:00–00:00. Posicionamiento alternativo, no premium. Periférico (Nuevos Ministerios).</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Referente lifestyle</div>
+      <div class="card-title">Goya Social Club</div>
+      <div class="card-body">Deep/tech house en Salamanca (~200 pax, Goya 43). Demuestra demanda local de house curado. Operación de madrugada — no compite en horario.</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Competencia indirecta</div>
+      <div class="card-title">Rooftops premium</div>
+      <div class="card-body">Picos Pardos (BLESS), Ginkgo Sky Bar, Casa Suecia. Dominan 16:00–21:00. Son feeders naturales para Efímero: el público baja buscando "lo siguiente".</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Competencia indirecta</div>
+      <div class="card-title">Restaurante-fiesta Salamanca</div>
+      <div class="card-body">Salvaje, Amazónico, Nômad, Maison Jaguar. Gastronomía + DJ + club. Ninguno ofrece house/tech house curado en horario de tarde.</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Inspiración internacional</div>
+      <div class="card-title">Circoloco · Ibiza</div>
+      <div class="card-body">Lunes en un hangar → marca global con colabs Off-White, Adidas. Modelo aspiracional: dueño de un momento temporal y cultural único.</div>
+    </div>
+  </div>
+
+  <h3>Flujos de ocio del sábado en Salamanca</h3>
+  <div class="card" style="margin: 20px 0;">
+    <div class="journey">
+      <div class="journey-step">
+        <div class="journey-label">11:00–14:00</div>
+        <div class="journey-title">Brunch premium</div>
+        <div class="journey-body">Dani García, Federal Café, Casa Suecia</div>
+      </div>
+      <div class="journey-step">
+        <div class="journey-label">15:00–17:00</div>
+        <div class="journey-title">Shopping</div>
+        <div class="journey-body">Serrano, Ortega y Gasset, Velázquez</div>
+      </div>
+      <div class="journey-step">
+        <div class="journey-label">17:00–20:00</div>
+        <div class="journey-title">Rooftop / terraza</div>
+        <div class="journey-body">BLESS, Círculo de Bellas Artes, Ginkgo</div>
+      </div>
+      <div class="journey-step" style="background: #2d6a4f; ">
+        <div class="journey-label" style="color: rgba(255,255,255,0.5);">19:00–23:00</div>
+        <div class="journey-title" style="color: white;">★ EFÍMERO</div>
+        <div class="journey-body" style="color: rgba(255,255,255,0.7);">Hueco sin propuesta clara en Salamanca</div>
+      </div>
+      <div class="journey-step">
+        <div class="journey-label">22:30+</div>
+        <div class="journey-title">Cena</div>
+        <div class="journey-body">Amazónico, Ten con Ten, StreetXO</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Análisis DAFO</h3>
+  <div class="swot">
+    <div class="swot-cell swot-f">
+      <div class="swot-label">Fortalezas</div>
+      <div class="swot-item">Único tardeo indoor premium house/tech house en Madrid</div>
+      <div class="swot-item">Ubicación C/ Serrano 43 — corazón de Salamanca</div>
+      <div class="swot-item">Horario 17:00–23:00 alineado con la megatendencia</div>
+      <div class="swot-item">Los Amantes ya tiene presencia en RA y Xceed</div>
+      <div class="swot-item">Formato weather-proof (indoor) vs rooftops estacionales</div>
+    </div>
+    <div class="swot-cell swot-d">
+      <div class="swot-label">Debilidades</div>
+      <div class="swot-item">Comunidad en construcción: base de datos pequeña</div>
+      <div class="swot-item">Demografía desequilibrada: exceso de hombres +30</div>
+      <div class="swot-item">Baja percepción de "club" en horario de tarde</div>
+      <div class="swot-item">Presupuesto limitado (&lt;€3.000/mes)</div>
+      <div class="swot-item">Sin track record ni social proof acumulado</div>
+    </div>
+    <div class="swot-cell swot-o">
+      <div class="swot-label">Oportunidades</div>
+      <div class="swot-item">Mercado tardeo creciendo 38% interanual</div>
+      <div class="swot-item">Gen Z rechaza madrugada, busca horarios seguros</div>
+      <div class="swot-item">IE University: 6.000+ alumnos premium en la zona</div>
+      <div class="swot-item">Comunidad expat masiva (29% de la población de Madrid)</div>
+      <div class="swot-item">Rooftops como feeders naturales del público</div>
+    </div>
+    <div class="swot-cell swot-a">
+      <div class="swot-label">Amenazas</div>
+      <div class="swot-item">Preferencia estacional por rooftops en verano</div>
+      <div class="swot-item">Brunch Electronik como competidor en mindshare</div>
+      <div class="swot-item">Saturación de oferta gastro-fiesta en Salamanca</div>
+      <div class="swot-item">Posibles restricciones de ruido en horario vespertino</div>
+      <div class="swot-item">Dependencia del algoritmo de Meta para alcance orgánico</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ BLOQUE 2: BUYER PERSONAS ═══════════════════════════════ -->
+<div class="section page-break">
+  <div class="section-eyebrow">Bloque 02</div>
+  <div class="section-title">Buyer personas</div>
+  <div class="section-subtitle">Tres perfiles, un punto de encuentro</div>
+
+  <!-- Persona 1 -->
+  <div class="card" style="margin-bottom: 24px;">
+    <div class="persona-header">
+      <div class="persona-avatar avatar-pink">SD</div>
+      <div>
+        <div style="font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color: var(--muted); margin-bottom:4px;">Buyer Persona 01</div>
+        <div style="font-size:20px; font-weight:400; color: var(--black); margin-bottom:6px;">"The Social Diner"</div>
+        <div style="font-size:13px; color: var(--muted);">Mujer · 20–26 años · Madrid · Profesional junior o estudiante de máster (IE/ESIC)</div>
+      </div>
+    </div>
+    <div class="grid3">
+      <div>
+        <h4>Perfil</h4>
+        <ul class="list-check">
+          <li>Ingresos €15.000–30.000 (con apoyo familiar)</li>
+          <li>Vive en Malasaña, Chamberí o zona Salamanca</li>
+          <li>Bebe menos que generaciones anteriores</li>
+          <li>Valora cócteles elaborados y opciones low-alcohol</li>
+          <li>Decisión de compra siempre colectiva (grupo de WhatsApp)</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Motivaciones</h4>
+        <ul class="list-check">
+          <li>Conexión social y pertenencia al grupo</li>
+          <li>Contenido estético para compartir en IG/TikTok</li>
+          <li>Sensación de exclusividad sin elitismo</li>
+          <li>Seguridad: horario 17:00–23:00 elimina su barrera principal</li>
+          <li>FOMO de perderse el plan con amigas</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Barreras</h4>
+        <ul class="list-check">
+          <li>Precio &gt;€25 de entrada</li>
+          <li>Percepción de que "es un evento de tíos"</li>
+          <li>Falta de amigas que confirmen</li>
+          <li>Aspecto mainstream o demasiado básico</li>
+          <li>Falta de señales de seguridad explícitas</li>
+        </ul>
+      </div>
+    </div>
+    <div style="margin-top:20px;">
+      <h4>Buyer journey</h4>
+      <div class="journey" style="border-radius:6px;">
+        <div class="journey-step"><div class="journey-label">Awareness</div><div class="journey-title">Reel de IG</div><div class="journey-body">Micro-influencer o Story de amiga</div></div>
+        <div class="journey-step"><div class="journey-label">Consideration</div><div class="journey-title">Valida el perfil</div><div class="journey-body">Estética, lineup, quién más va</div></div>
+        <div class="journey-step"><div class="journey-label">Decision</div><div class="journey-title">WhatsApp grupal</div><div class="journey-body">Early-bird crea urgencia</div></div>
+        <div class="journey-step"><div class="journey-label">Attendance</div><div class="journey-title">Llega 18:00–18:30</div><div class="journey-body">Crea contenido en la 1ª hora</div></div>
+        <div class="journey-step"><div class="journey-label">Advocacy</div><div class="journey-title">Stories + Reel</div><div class="journey-body">Genera awareness para la próxima edición</div></div>
+      </div>
+    </div>
+    <div style="margin-top:20px; background:var(--bg); border-radius:6px; padding:16px 20px;">
+      <div style="font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--light); margin-bottom:6px;">Gasto estimado por evento</div>
+      <div style="font-size:13px; color:var(--mid);">Entrada <strong>€0–15</strong> (lista o early-bird) + 2–3 cócteles <strong>€20–35</strong> = Total <strong>€25–50</strong></div>
+      <div style="font-size:12px; color:var(--muted); margin-top:4px;">Mensaje que resuena: <em>"Una tarde que vas a sentir, no solo recordar."</em></div>
+    </div>
+  </div>
+
+  <!-- Persona 2 -->
+  <div class="card" style="margin-bottom: 24px;">
+    <div class="persona-header">
+      <div class="persona-avatar avatar-blue">EA</div>
+      <div>
+        <div style="font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color: var(--muted); margin-bottom:4px;">Buyer Persona 02</div>
+        <div style="font-size:20px; font-weight:400; color: var(--black); margin-bottom:6px;">"The Elevated Alpha"</div>
+        <div style="font-size:13px; color: var(--muted);">Hombre · 28–45 años · Director, emprendedor tech o ejecutivo de banca · Salamanca / Chamberí</div>
+      </div>
+    </div>
+    <div class="grid3">
+      <div>
+        <h4>Perfil</h4>
+        <ul class="list-check">
+          <li>Ingresos €80.000–200.000+</li>
+          <li>Conoce Circoloco, sabe distinguir un buen set</li>
+          <li>Ha estado en Ibiza, Londres, Berlín</li>
+          <li>Valora capital cultural además de económico</li>
+          <li>Formato 17:00–23:00 es su horario ideal</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Motivaciones</h4>
+        <ul class="list-check">
+          <li>Capital social: ser visto en el sitio correcto</li>
+          <li>Experiencia premium sin maratón de madrugada</li>
+          <li>Crowd curado y estéticamente atractivo</li>
+          <li>Diferenciación del mainstream comercial</li>
+          <li>Sofisticación musical como señal de estatus</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Barreras</h4>
+        <ul class="list-check">
+          <li>Percepción de evento demasiado joven</li>
+          <li>Ausencia de opción VIP que reconozca su nivel</li>
+          <li>Marca desconocida sin track record</li>
+          <li>Decididor tardío (24–48h antes del evento)</li>
+          <li>No publica mucho — influencia invisible</li>
+        </ul>
+      </div>
+    </div>
+    <div style="margin-top:20px; background:var(--bg); border-radius:6px; padding:16px 20px;">
+      <div style="font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--light); margin-bottom:6px;">Gasto estimado por evento</div>
+      <div style="font-size:13px; color:var(--mid);">Mesa VIP <strong>€150–400</strong> (mínimo consumo) + extras <strong>€50–200</strong> = Total individual <strong>€120–250</strong></div>
+      <div style="font-size:12px; color:var(--muted); margin-top:4px;">Mensaje que resuena: <em>"Where taste meets sound."</em> Diseño limpio, tono Soho House. Bilingüe.</div>
+    </div>
+  </div>
+
+  <!-- Persona 3 -->
+  <div class="card">
+    <div class="persona-header">
+      <div class="persona-avatar avatar-purple">HP</div>
+      <div>
+        <div style="font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color: var(--muted); margin-bottom:4px;">Buyer Persona 03 (Secundario)</div>
+        <div style="font-size:20px; font-weight:400; color: var(--black); margin-bottom:6px;">"The House Purist"</div>
+        <div style="font-size:13px; color: var(--muted);">25–38 años · Diseñador, productor musical o tech · Malasaña / Chamberí · €25.000–55.000</div>
+      </div>
+    </div>
+    <p>Juzga un evento por tres criterios: lineup, sound system y credibilidad del sello/promotor. Conoce las diferencias entre deep house, tech house, afro house y melodic techno. Sigue Defected, Keinemusik, Innervisions. Descubre eventos en <strong>Resident Advisor y Xceed</strong>, no por el algoritmo de Instagram. Su gasto es moderado (€50–85 por evento) pero su validación como melómano es el sello de credibilidad que necesita Efímero para atraer al resto de públicos.</p>
+    <div style="background:var(--purple-light); border-radius:6px; padding:14px 18px; margin-top:12px;">
+      <span style="font-size:12px; color:var(--purple);">Función estratégica: El House Purist no es el cliente más rentable, pero es el más importante para la credibilidad cultural de la marca. Listarlo en RA y tenerlo en pista legitima a Efímero ante los otros dos perfiles.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ BLOQUE 3: SWEET SPOT ═══════════════════════════════ -->
+<div class="section section-dark page-break">
+  <div class="section-eyebrow">Bloque 03</div>
+  <div class="section-title">El sweet spot</div>
+  <div class="section-subtitle">Por qué Efímero Society es irreemplazable en Madrid</div>
+
+  <div class="grid3" style="margin: 40px 0;">
+    <div class="card-dark">
+      <div style="font-size:32px; font-weight:300; color: #b8935a; margin-bottom:16px;">SD</div>
+      <div class="card-title" style="color:#ccc;">The Social Diner busca...</div>
+      <div class="card-body">Un entorno bonito, seguro y Instagrammable donde disfrutar con sus amigas un sábado por la tarde sin comprometerse a la madrugada.</div>
+    </div>
+    <div class="card-dark">
+      <div style="font-size:32px; font-weight:300; color: #b8935a; margin-bottom:16px;">EA</div>
+      <div class="card-title" style="color:#ccc;">The Elevated Alpha busca...</div>
+      <div class="card-body">Un espacio sofisticado con buen sonido y crowd curado donde ser visto entre iguales antes de cenar, sin el caos de la madrugada.</div>
+    </div>
+    <div class="card-dark">
+      <div style="font-size:32px; font-weight:300; color: #b8935a; margin-bottom:16px;">HP</div>
+      <div class="card-title" style="color:#ccc;">The House Purist busca...</div>
+      <div class="card-body">Un venue con programación seria, sound system de calidad y un público que respete la pista. 6 horas de viaje sonoro completo.</div>
+    </div>
+  </div>
+
+  <div style="text-align:center; padding: 40px 60px; background: #111; border-radius: 12px; margin: 32px 0;">
+    <div style="font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:#444; margin-bottom:24px;">La propuesta única de valor</div>
+    <div style="font-size:28px; font-weight:300; color:#fff; line-height:1.4; margin-bottom:24px;">"La energía de Ibiza,<br>la sofisticación de Salamanca,<br>la hora de Madrid."</div>
+    <div style="font-size:13px; color:#555;">Una experiencia curada de house music en un entorno aspiracional, en horario seguro,<br>con energía social alta y credibilidad musical real.</div>
+  </div>
+
+  <div class="grid3" style="margin-top:40px;">
+    <div class="card-dark"><div style="color:var(--gold); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:8px;">01</div><div style="color:#ccc; font-size:13px; line-height:1.6;">House/tech house curado con lineup verificado en RA</div></div>
+    <div class="card-dark"><div style="color:var(--gold); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:8px;">02</div><div style="color:#ccc; font-size:13px; line-height:1.6;">Horario 17:00–23:00 — ni demasiado pronto ni demasiado tarde</div></div>
+    <div class="card-dark"><div style="color:var(--gold); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:8px;">03</div><div style="color:#ccc; font-size:13px; line-height:1.6;">Indoor weather-proof en Calle Serrano, corazón de Salamanca</div></div>
+    <div class="card-dark"><div style="color:var(--gold); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:8px;">04</div><div style="color:#ccc; font-size:13px; line-height:1.6;">Formato semanal recurrente con comunidad propia en construcción</div></div>
+    <div class="card-dark"><div style="color:var(--gold); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:8px;">05</div><div style="color:#ccc; font-size:13px; line-height:1.6;">Espacio safe & curado que atrae a público femenino con intención</div></div>
+    <div class="card-dark"><div style="color:var(--gold); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:8px;">06</div><div style="color:#ccc; font-size:13px; line-height:1.6;">Ningún competidor ofrece simultáneamente estas 5 coordenadas</div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ BLOQUE 4: ESTRATEGIA ═══════════════════════════════ -->
+<div class="section section-alt page-break">
+  <div class="section-eyebrow">Bloque 04</div>
+  <div class="section-title">Estrategia de marketing</div>
+  <div class="section-subtitle">Plan integrado · Presupuesto &lt;€3.000/mes · Enfoque community-first</div>
+
+  <!-- SEO -->
+  <h3>SEO y posicionamiento digital</h3>
+  <div class="grid2">
+    <div>
+      <h4>Keywords primarias</h4>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;">
+        <span class="tag tag-gold">tardeo Madrid</span>
+        <span class="tag tag-gold">house music Madrid sábado</span>
+        <span class="tag tag-gold">tardeo electrónico Madrid</span>
+        <span class="tag tag-gold">pre dinner party Madrid</span>
+        <span class="tag tag-gold">plan sábado tarde Madrid</span>
+        <span class="tag tag-gold">tech house Madrid</span>
+        <span class="tag tag-gold">Los Amantes Madrid</span>
+      </div>
+      <p style="font-size:13px;">Prioridad: <strong>Google Business Profile</strong> (coste €0), listados en RA, Xceed, Fever, TimeOut Madrid, Guía del Ocio. El SEO de blog es complementario; un artículo mensual tipo "Mejores tardeos de Madrid" posiciona para long-tail.</p>
+    </div>
+    <div>
+      <h4>Plataformas de descubrimiento</h4>
+      <ul class="list-check">
+        <li>Resident Advisor — credibilidad house community</li>
+        <li>Xceed — principal ticketing electrónica Madrid</li>
+        <li>Fever — captura turistas y expats</li>
+        <li>Eventbrite — alcance amplio</li>
+        <li>TimeOut Madrid + Guía del Ocio</li>
+        <li>DondeGo — búsqueda local</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CRM -->
+  <h3>CRM y newsletter</h3>
+  <p>Herramienta: <strong>Brevo (ex-Sendinblue)</strong> — gratis hasta 300 emails/día, incluye CRM + automatización. Cuatro segmentos desde el inicio:</p>
+  <div class="grid4">
+    <div class="card-gold">
+      <div class="card-label">Segmento A</div>
+      <div class="card-title">Chicas</div>
+      <div class="card-body" style="font-size:12px;">Mujeres 18–28. Early access 24h antes. Styling content. Safe space messaging.</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Segmento B</div>
+      <div class="card-title">VIP / Botellas</div>
+      <div class="card-body" style="font-size:12px;">Hombres 28–45. WhatsApp concierge dedicado. Previews exclusivas de lineup.</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Segmento C</div>
+      <div class="card-title">House Lovers</div>
+      <div class="card-body" style="font-size:12px;">Melómanos. Playlists, previews de sets, artist spotlights, RA listings.</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Segmento D</div>
+      <div class="card-title">Internacionales</div>
+      <div class="card-body" style="font-size:12px;">IE University + expats. Comunicación bilingüe, community-driven, grupo pricing.</div>
+    </div>
+  </div>
+
+  <!-- Partnerships -->
+  <h3>Partnerships estratégicos</h3>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">Rooftops → Feeders</div>
+      <div class="card-body">Picos Pardos (BLESS), Ginkgo Sky Bar, Casa Suecia. QR con descuento en cartas de cócteles a partir de las 18:00. Efímero captura el flujo post-sunset a las 19:00–20:00. Acuerdo bidireccional: Efímero promueve el rooftop como "pre-plan".</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Restaurantes → Ecosistema de sábado</div>
+      <div class="card-body">Amazónico, Ten con Ten, StreetXO, Tatel. 10% descuento cruzado: quien cene recibe acceso preferente; quien asista a Efímero recibe descuento en cena. Crea el flujo completo: rooftop → Efímero → cena.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Clubs → Afterparty</div>
+      <div class="card-body">Partnership con Goya Social Club o The Bassement para ofrecer pase de continuación a las 23:00. Extiende la marca sin extender la operación. Modelo Ushuaïa→Hï de Ibiza.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Marcas lifestyle → Revenue adicional</div>
+      <div class="card-body">Tanqueray, Roku Gin, Tito's Vodka para sponsorizar barra o botella VIP. Marcas de moda emergente para vestir staff. Objetivo: cubrir €200–500/mes de costes operativos vía patrocinio.</div>
+    </div>
+  </div>
+
+  <!-- Instagram/TikTok -->
+  <h3>Instagram y TikTok: la columna vertebral</h3>
+  <div class="grid2">
+    <div>
+      <h4>Cinco pilares de contenido</h4>
+      <table>
+        <tr><th>Pilar</th><th>%</th><th>Formato</th></tr>
+        <tr><td class="td-strong">Hype y lineup</td><td>20%</td><td>Gráficas, reveals, countdowns</td></tr>
+        <tr><td class="td-strong">Atmósfera y vibe</td><td>25%</td><td>Fotografía golden hour, crowd, luz→oscuridad</td></tr>
+        <tr><td class="td-strong">Behind the scenes</td><td>20%</td><td>Setup, soundcheck, cócteles, equipo</td></tr>
+        <tr><td class="td-strong">Comunidad y UGC</td><td>20%</td><td>Repost Stories, contenido taggeado</td></tr>
+        <tr><td class="td-strong">Lifestyle y cultura</td><td>15%</td><td>Tardeo culture, educación musical, Madrid aspiracional</td></tr>
+      </table>
+    </div>
+    <div>
+      <h4>Series de contenido recurrente</h4>
+      <ul class="list-check">
+        <li><strong>Frequency Check</strong> (martes) — Track de la semana, 60 seg</li>
+        <li><strong>Golden Hour Sessions</strong> (jueves) — Clip atmospheric + track house</li>
+        <li><strong>Efímero Diaries</strong> (lunes post-evento) — Carousel 8–10 fotos</li>
+        <li><strong>Behind the Decks</strong> (quincenal) — Perfil del DJ, 90 seg</li>
+        <li><strong>Before Dinner Stories</strong> (quincenal) — Spotlight en un regular</li>
+        <li><strong>Taste the Night</strong> (quincenal) — Bartender + cóctel signature</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Paid Media -->
+  <h3>Paid media · Meta Ads</h3>
+  <div class="grid2">
+    <div class="card-green">
+      <div class="card-label">Etapa 1 — Awareness (40% = ~€450/mes)</div>
+      <div class="card-title">TOF: Reach / Video Views</div>
+      <div class="card-body">Audiencia broad 21–40, Madrid metro. Intereses: Nightlife, House Music, EDM, Defected Records, Keinemusik. Creatividad: vídeo 15–30 seg del venue en golden hour. Geo-fencing en venues competidores y zonas de ocio.</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Etapa 2 — Conversión (60% = ~€650/mes)</div>
+      <div class="card-title">BOF: Sales / Conversions</div>
+      <div class="card-body">Custom audiences (visitantes web, engagers IG, video viewers 75%+, lookalikes de email). Creatividad: urgencia ("Solo quedan 50 entradas"), social proof, lineup. Retargeting de visitantes sin compra. CPA objetivo: €3–8.</div>
+    </div>
+  </div>
+
+  <!-- Influencers -->
+  <h3>Estrategia de influencers: el "Efímero Collective"</h3>
+  <p>Prioridad absoluta: <strong>micro-influencers madrileños (1K–25K followers)</strong>. Engagement rates del 5–8% vs 1–3% de macros. 8–12 perfiles de lifestyle, moda, gastronomía y música que reciben guestlist + zona VIP a cambio de 2 Stories + 1 Reel por edición. Ratio 60/40 mujeres/hombres en el Collective para proyectar el crowd deseado. Complementar con 1 invite mensual a influencer mid-tier (25K–100K, €300–500) para momentos clave.</p>
+
+  <!-- Campañas experienciales -->
+  <h3>Campañas experienciales: objetivo 40–50% asistencia femenina</h3>
+  <div class="grid3">
+    <div class="card">
+      <div class="card-label">Activación 01</div>
+      <div class="card-title">Programa de embajadoras</div>
+      <div class="card-body" style="font-size:12px;">15–20 mujeres con acceso permanente a guestlist + acompañante. Community building con compromisos recíprocos (contenido + traer comunidad). No "lista de chicas": "Efímero Society Access".</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Activación 02</div>
+      <div class="card-title">El "20:30 Drop"</div>
+      <div class="card-body" style="font-size:12px;">A las 20:30, el DJ ejecuta un drop coordinado con cambio de iluminación. El momento icónico diseñado para ser filmado. Toda la comunicación semanal construye anticipación. Content engine automático de UGC.</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Activación 03</div>
+      <div class="card-title">Safe space real</div>
+      <div class="card-body" style="font-size:12px;">Zero tolerance al acoso. Staff formado en protocolo. Comunicación activa en todos los canales. Mínimo 1 de cada 3 sesiones con DJ femenina en el lineup. Rincones content-friendly con iluminación halagadora.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ BLOQUE 5: KPIs ═══════════════════════════════ -->
+<div class="section page-break">
+  <div class="section-eyebrow">Bloque 05</div>
+  <div class="section-title">KPIs y performance</div>
+  <div class="section-subtitle">Forecast por fase · Métricas de advertising · Objetivos de conversión</div>
+
+  <div class="kpi-table">
+    <div class="kpi-row header">
+      <div class="kpi-cell">Métrica</div>
+      <div class="kpi-cell">Mes 1 · Awareness</div>
+      <div class="kpi-cell">Mes 3 · Growth</div>
+      <div class="kpi-cell">Mes 6 · Consolidation</div>
+    </div>
+    <div class="kpi-row"><div class="kpi-cell strong">Seguidores Instagram</div><div class="kpi-cell">800–1.200</div><div class="kpi-cell">2.500–4.000</div><div class="kpi-cell">6.000–9.000</div></div>
+    <div class="kpi-row"><div class="kpi-cell strong">Engagement rate IG</div><div class="kpi-cell">4–6%</div><div class="kpi-cell">3,5–4,5%</div><div class="kpi-cell">3–3,5%</div></div>
+    <div class="kpi-row"><div class="kpi-cell strong">Alcance mensual</div><div class="kpi-cell">15.000–25.000</div><div class="kpi-cell">60.000–100.000</div><div class="kpi-cell">150.000–250.000</div></div>
+    <div class="kpi-row"><div class="kpi-cell strong">Visualizaciones Reels/mes</div><div class="kpi-cell">20.000–40.000</div><div class="kpi-cell">80.000–150.000</div><div class="kpi-cell">200.000–400.000</div></div>
+    <div class="kpi-row"><div class="kpi-cell strong">Lista email</div><div class="kpi-cell">150–300</div><div class="kpi-cell">600–1.000</div><div class="kpi-cell">1.500–2.500</div></div>
+    <div class="kpi-row"><div class="kpi-cell strong">Open rate email</div><div class="kpi-cell">30–35%</div><div class="kpi-cell">25–30%</div><div class="kpi-cell">22–27%</div></div>
+    <div class="kpi-row"><div class="kpi-cell strong">Asistencia media/evento</div><div class="kpi-cell">80–120</div><div class="kpi-cell">150–200</div><div class="kpi-cell">200–280</div></div>
+    <div class="kpi-row"><div class="kpi-cell strong">% asistencia femenina</div><div class="kpi-cell">25–30%</div><div class="kpi-cell">35–40%</div><div class="kpi-cell"><strong>40–50% (objetivo)</strong></div></div>
+    <div class="kpi-row"><div class="kpi-cell strong">Ticket medio ponderado</div><div class="kpi-cell">€35–45</div><div class="kpi-cell">€45–55</div><div class="kpi-cell">€55–70</div></div>
+    <div class="kpi-row"><div class="kpi-cell strong">Ratio mesas VIP</div><div class="kpi-cell">1–2 mesas (5–8%)</div><div class="kpi-cell">3–4 mesas (10–15%)</div><div class="kpi-cell">5–6 mesas (15–20%)</div></div>
+    <div class="kpi-row"><div class="kpi-cell strong">UGC posts por evento</div><div class="kpi-cell">10–15</div><div class="kpi-cell">25–40</div><div class="kpi-cell">50–80</div></div>
+    <div class="kpi-row"><div class="kpi-cell strong">Repeat attendance rate</div><div class="kpi-cell">—</div><div class="kpi-cell">20–25%</div><div class="kpi-cell">30–40%</div></div>
+  </div>
+
+  <h3>KPIs de advertising (Meta Ads)</h3>
+  <div class="grid4">
+    <div class="metric"><div class="metric-label">CPA objetivo</div><div class="metric-value">&lt;€6</div><div class="metric-sub">Coste por ticket via paid</div></div>
+    <div class="metric"><div class="metric-label">CTR anuncios</div><div class="metric-value">&gt;1,5%</div><div class="metric-sub">Click-through rate</div></div>
+    <div class="metric"><div class="metric-label">ROAS (ticket+consumo)</div><div class="metric-value">&gt;8x</div><div class="metric-sub">Return on ad spend</div></div>
+    <div class="metric"><div class="metric-label">Frecuencia máxima</div><div class="metric-value">4</div><div class="metric-sub">Impresiones / semana</div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ BLOQUE 6: MODELO ECONÓMICO ═══════════════════════════════ -->
+<div class="section section-alt page-break">
+  <div class="section-eyebrow">Bloque 06</div>
+  <div class="section-title">Modelo económico</div>
+  <div class="section-subtitle">Pricing · Segmentación de ingresos · ROI · Break-even · Presupuesto de marketing</div>
+
+  <p>El ticket medio del modelo incluye tanto la entrada como el consumo dentro del evento (barra, botellas, upselling). La entrada es el permiso de acceso; el negocio empieza cuando el cliente cruza la puerta.</p>
+
+  <!-- Estructura de pricing -->
+  <h3>Estructura de pricing</h3>
+  <table>
+    <tr><th>Modalidad de acceso</th><th>Precio</th><th>Incluye</th><th>Condición</th></tr>
+    <tr><td class="td-strong">Lista chicas (Society Access)</td><td><span class="tag tag-purple">€0</span></td><td>1 copa signature</td><td>Registro previo · hasta 19:30</td></tr>
+    <tr><td class="td-strong">Early entry general</td><td><span class="tag tag-green">€12</span></td><td>1 copa</td><td>Hasta 19:00</td></tr>
+    <tr><td class="td-strong">Anticipada online</td><td><span class="tag tag-blue">€16</span></td><td>1 copa</td><td>Hasta agotar stock (120 entradas)</td></tr>
+    <tr><td class="td-strong">Puerta / control</td><td><span class="tag tag-gold">€20</span></td><td>1 copa</td><td>Después de las 20:00</td></tr>
+    <tr><td class="td-strong">Edición especial (DJ internacional)</td><td><span class="tag tag-gold">€22–25</span></td><td>1 copa</td><td>Ediciones premium programadas</td></tr>
+  </table>
+
+  <h3>Mesas VIP — el motor económico real</h3>
+  <table>
+    <tr><th>Mesa</th><th>Mínimo consumo</th><th>Incluye</th><th>Capacidad</th></tr>
+    <tr><td class="td-strong">Estándar</td><td>€150–200</td><td>Entradas de todos los ocupantes</td><td>6 pax</td></tr>
+    <tr><td class="td-strong">Preferente</td><td>€250–350</td><td>Entradas + servicio dedicado</td><td>6–8 pax</td></tr>
+    <tr><td class="td-strong">Premier / zona pista</td><td>€400–600</td><td>Entradas + concierge + sparklers</td><td>8–10 pax</td></tr>
+    <tr><td class="td-strong">Package "Society" (botella + mixers)</td><td>€100–130 all-in</td><td>Botella estándar + mixers + fruta</td><td>Barra o mesa</td></tr>
+    <tr><td class="td-strong">Package Champagne (celebración)</td><td>€350</td><td>Moët + sparklers + mesa reservada</td><td>Cualquier mesa</td></tr>
+  </table>
+
+  <!-- Revenue por escenario -->
+  <h3>Revenue por evento y por fase</h3>
+
+  <div class="grid3">
+    <!-- Conservador -->
+    <div class="card">
+      <div style="font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--light); margin-bottom:12px;">Conservador · Mes 1–2</div>
+      <div style="font-size:11px; color:var(--muted); margin-bottom:16px;">80–100 asistentes · 2 mesas VIP</div>
+      <div class="rev-row"><span class="rev-label">30 chicas (lista €0)</span><span class="rev-val">€750 barra</span></div>
+      <div class="rev-row"><span class="rev-label">50 hombres (anticipada)</span><span class="rev-val">€2.300</span></div>
+      <div class="rev-row"><span class="rev-label">2 mesas VIP (€200)</span><span class="rev-val">€400</span></div>
+      <div class="rev-row"><span class="rev-label">Barra adicional</span><span class="rev-val">€300</span></div>
+      <div style="margin-top:16px; padding-top:16px; border-top:1px solid var(--border);">
+        <div style="font-size:11px; color:var(--light);">Revenue por evento</div>
+        <div class="rev-total">€3.750</div>
+        <div style="font-size:12px; color:var(--muted); margin-top:4px;">Ticket medio: €47 · Mensual: €15.000</div>
+      </div>
+      <!-- Mix bar -->
+      <div style="margin-top:16px;">
+        <div class="bar-row"><div class="bar-header"><strong>Barra</strong><span>68%</span></div><div class="bar-track"><div class="bar-fill bar-blue" style="width:68%"></div></div></div>
+        <div class="bar-row"><div class="bar-header"><strong>Entrada</strong><span>21%</span></div><div class="bar-track"><div class="bar-fill bar-gold" style="width:21%"></div></div></div>
+        <div class="bar-row"><div class="bar-header"><strong>VIP</strong><span>11%</span></div><div class="bar-track"><div class="bar-fill bar-green" style="width:11%"></div></div></div>
+      </div>
+    </div>
+
+    <!-- Crecimiento -->
+    <div class="card">
+      <div style="font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--light); margin-bottom:12px;">Crecimiento · Mes 3–4</div>
+      <div style="font-size:11px; color:var(--muted); margin-bottom:16px;">150 asistentes · 4 mesas VIP</div>
+      <div class="rev-row"><span class="rev-label">55 chicas (lista)</span><span class="rev-val">€1.540 barra</span></div>
+      <div class="rev-row"><span class="rev-label">75 hombres (anticipada)</span><span class="rev-val">€3.825</span></div>
+      <div class="rev-row"><span class="rev-label">20 hombres (puerta)</span><span class="rev-val">€1.100</span></div>
+      <div class="rev-row"><span class="rev-label">4 mesas VIP + upsell</span><span class="rev-val">€1.520</span></div>
+      <div style="margin-top:16px; padding-top:16px; border-top:1px solid var(--border);">
+        <div style="font-size:11px; color:var(--light);">Revenue por evento</div>
+        <div class="rev-total">€7.985</div>
+        <div style="font-size:12px; color:var(--muted); margin-top:4px;">Ticket medio: €53 · Mensual: €31.940</div>
+      </div>
+      <div style="margin-top:16px;">
+        <div class="bar-row"><div class="bar-header"><strong>Barra</strong><span>66%</span></div><div class="bar-track"><div class="bar-fill bar-blue" style="width:66%"></div></div></div>
+        <div class="bar-row"><div class="bar-header"><strong>Entrada</strong><span>20%</span></div><div class="bar-track"><div class="bar-fill bar-gold" style="width:20%"></div></div></div>
+        <div class="bar-row"><div class="bar-header"><strong>VIP</strong><span>14%</span></div><div class="bar-track"><div class="bar-fill bar-green" style="width:14%"></div></div></div>
+      </div>
+    </div>
+
+    <!-- Consolidado -->
+    <div class="card">
+      <div style="font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--light); margin-bottom:12px;">Consolidado · Mes 5–6</div>
+      <div style="font-size:11px; color:var(--muted); margin-bottom:16px;">220 asistentes · 6 mesas VIP</div>
+      <div class="rev-row"><span class="rev-label">90 chicas (lista)</span><span class="rev-val">€2.700 barra</span></div>
+      <div class="rev-row"><span class="rev-label">90 hombres (anticipada)</span><span class="rev-val">€5.040</span></div>
+      <div class="rev-row"><span class="rev-label">40 hombres (puerta)</span><span class="rev-val">€2.400</span></div>
+      <div class="rev-row"><span class="rev-label">6 mesas VIP + sponsor</span><span class="rev-val">€2.900</span></div>
+      <div style="margin-top:16px; padding-top:16px; border-top:1px solid var(--border);">
+        <div style="font-size:11px; color:var(--light);">Revenue por evento</div>
+        <div class="rev-total">€13.040</div>
+        <div style="font-size:12px; color:var(--muted); margin-top:4px;">Ticket medio: €59 · Mensual: €52.160</div>
+      </div>
+      <div style="margin-top:16px;">
+        <div class="bar-row"><div class="bar-header"><strong>Barra</strong><span>63%</span></div><div class="bar-track"><div class="bar-fill bar-blue" style="width:63%"></div></div></div>
+        <div class="bar-row"><div class="bar-header"><strong>VIP</strong><span>20%</span></div><div class="bar-track"><div class="bar-fill bar-green" style="width:20%"></div></div></div>
+        <div class="bar-row"><div class="bar-header"><strong>Entrada</strong><span>17%</span></div><div class="bar-track"><div class="bar-fill bar-gold" style="width:17%"></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gasto por perfil -->
+  <h3>Gasto real por tipo de cliente</h3>
+  <div class="card" style="margin: 20px 0;">
+    <div class="bar-row" style="margin-bottom:20px;"><div class="bar-header"><strong>Mujer 20–26 (lista)</strong><span style="color:var(--muted); font-size:12px;">€0 entrada + 2–3 copas · Valiosa por volumen y por atraer crowd masculino de alto gasto</span></div></div>
+    <div class="bar-row"><div class="bar-header"><span></span><strong style="font-size:16px; color:var(--dark);">€25–50</strong></div><div class="bar-track" style="height:10px;"><div class="bar-fill bar-blue" style="width:25%;"></div></div></div>
+    <div style="border-top: 0.5px solid var(--border); margin: 20px 0;"></div>
+    <div class="bar-row" style="margin-bottom:20px;"><div class="bar-header"><strong>Hombre 25–35</strong><span style="color:var(--muted); font-size:12px;">€16 entrada + 3–4 copas · Principal segmento de barra</span></div></div>
+    <div class="bar-row"><div class="bar-header"><span></span><strong style="font-size:16px; color:var(--dark);">€40–60</strong></div><div class="bar-track" style="height:10px;"><div class="bar-fill bar-blue" style="width:42%;"></div></div></div>
+    <div style="border-top: 0.5px solid var(--border); margin: 20px 0;"></div>
+    <div class="bar-row" style="margin-bottom:20px;"><div class="bar-header"><strong>Elevated Alpha (mesa VIP)</strong><span style="color:var(--muted); font-size:12px;">5–8% del aforo = 25–35% del revenue total</span></div></div>
+    <div class="bar-row"><div class="bar-header"><span></span><strong style="font-size:16px; color:var(--green);">€150–300</strong></div><div class="bar-track" style="height:10px;"><div class="bar-fill bar-green" style="width:75%;"></div></div></div>
+    <div style="border-top: 0.5px solid var(--border); margin: 20px 0;"></div>
+    <div class="bar-row" style="margin-bottom:20px;"><div class="bar-header"><strong>Whale VIP (celebración, grupos)</strong><span style="color:var(--muted); font-size:12px;">1–2 mesas/evento pueden generar 15–20% del revenue total</span></div></div>
+    <div class="bar-row"><div class="bar-header"><span></span><strong style="font-size:16px; color: #b8935a;">€400–800+</strong></div><div class="bar-track" style="height:10px;"><div class="bar-fill bar-gold" style="width:100%;"></div></div></div>
+  </div>
+
+  <!-- Presupuesto de marketing -->
+  <h3>Desglose de inversión mensual en marketing</h3>
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:24px;">
+      <div style="font-size:28px; font-weight:300; color:var(--black);">€3.000</div>
+      <div style="font-size:12px; color:var(--muted);">Presupuesto mensual total</div>
+    </div>
+    <div class="budget-rows">
+      <div class="budget-row"><div class="budget-dot" style="background:#3266ad;"></div><div class="budget-name">Meta Ads (Instagram + Facebook)</div><div class="budget-bar-track"><div class="budget-bar-fill" style="width:100%; background:#3266ad;"></div></div><div class="budget-amount">€1.100</div><div class="budget-pct">37%</div></div>
+      <div class="budget-row"><div class="budget-dot" style="background:#b8935a;"></div><div class="budget-name">Fotografía y vídeo (2–4 eventos/mes)</div><div class="budget-bar-track"><div class="budget-bar-fill" style="width:55%; background:#b8935a;"></div></div><div class="budget-amount">€600</div><div class="budget-pct">20%</div></div>
+      <div class="budget-row"><div class="budget-dot" style="background:#4a2d6b;"></div><div class="budget-name">Community manager freelance</div><div class="budget-bar-track"><div class="budget-bar-fill" style="width:27%; background:#4a2d6b;"></div></div><div class="budget-amount">€300</div><div class="budget-pct">10%</div></div>
+      <div class="budget-row"><div class="budget-dot" style="background:#2d6a4f;"></div><div class="budget-name">Activaciones de influencers</div><div class="budget-bar-track"><div class="budget-bar-fill" style="width:27%; background:#2d6a4f;"></div></div><div class="budget-amount">€300</div><div class="budget-pct">10%</div></div>
+      <div class="budget-row"><div class="budget-dot" style="background:#888;"></div><div class="budget-name">Contingencia / nuevos canales</div><div class="budget-bar-track"><div class="budget-bar-fill" style="width:27%; background:#888;"></div></div><div class="budget-amount">€300</div><div class="budget-pct">10%</div></div>
+      <div class="budget-row"><div class="budget-dot" style="background:#5a7a6a;"></div><div class="budget-name">Community building (giveaways, perks)</div><div class="budget-bar-track"><div class="budget-bar-fill" style="width:18%; background:#5a7a6a;"></div></div><div class="budget-amount">€200</div><div class="budget-pct">7%</div></div>
+      <div class="budget-row"><div class="budget-dot" style="background:#c0a070;"></div><div class="budget-name">PR y listings (Fever, RA, media kit)</div><div class="budget-bar-track"><div class="budget-bar-fill" style="width:9%; background:#c0a070;"></div></div><div class="budget-amount">€100</div><div class="budget-pct">3%</div></div>
+      <div class="budget-row"><div class="budget-dot" style="background:#aaa;"></div><div class="budget-name">Herramientas (Canva Pro, Brevo, dominio)</div><div class="budget-bar-track"><div class="budget-bar-fill" style="width:6%; background:#aaa;"></div></div><div class="budget-amount">€100</div><div class="budget-pct">3%</div></div>
+    </div>
+  </div>
+
+  <!-- ROI -->
+  <h3>ROI de marketing y break-even</h3>
+  <div class="grid4">
+    <div class="metric metric-gold"><div class="metric-label">ROI mes 1–2</div><div class="metric-value">5x</div><div class="metric-sub">€15k revenue / €3k mktg</div></div>
+    <div class="metric"><div class="metric-label">ROI mes 5–6</div><div class="metric-value">17x</div><div class="metric-sub">€52k revenue / €3k mktg</div></div>
+    <div class="metric"><div class="metric-label">Break-even mktg</div><div class="metric-value">~75 pax</div><div class="metric-sub">Por evento (mes 1)</div></div>
+    <div class="metric"><div class="metric-label">CPA ponderado</div><div class="metric-value">€3–5</div><div class="metric-sub">Por asistente captado</div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ BLOQUE 7: CRONOGRAMA ═══════════════════════════════ -->
+<div class="section section-dark page-break">
+  <div class="section-eyebrow">Bloque 07</div>
+  <div class="section-title">Cronograma 12 semanas</div>
+  <div class="section-subtitle">Awareness → Growth → Consolidation</div>
+
+  <div style="display:flex; gap:24px; margin-bottom:40px;">
+    <div style="display:flex; align-items:center; gap:8px;"><div style="width:12px; height:12px; background:#2d6a4f; border-radius:2px;"></div><span style="font-size:12px; color:#888;">Fase 1 — Awareness (S1–S4)</span></div>
+    <div style="display:flex; align-items:center; gap:8px;"><div style="width:12px; height:12px; background:#b8935a; border-radius:2px;"></div><span style="font-size:12px; color:#888;">Fase 2 — Growth (S5–S8)</span></div>
+    <div style="display:flex; align-items:center; gap:8px;"><div style="width:12px; height:12px; background:#4a2d6b; border-radius:2px;"></div><span style="font-size:12px; color:#888;">Fase 3 — Consolidation (S9–S12)</span></div>
+  </div>
+
+  <!-- Fase 1 -->
+  <div style="margin-bottom:40px;">
+    <div style="font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:#2d6a4f; margin-bottom:20px;">Fase 1 · Awareness · Semanas 1–4</div>
+    <div class="grid2">
+      <div class="card-dark">
+        <div style="color:#b8935a; font-size:11px; letter-spacing:0.1em; margin-bottom:8px;">Semana 1</div>
+        <ul class="list-check" style="color:#666;">
+          <li style="color:#888; border-bottom-color:#2a2a2a;">Setup Instagram + TikTok Business + Meta Pixel</li>
+          <li style="color:#888; border-bottom-color:#2a2a2a;">Brevo CRM + segmentos configurados</li>
+          <li style="color:#888; border-bottom-color:#2a2a2a;">Google Business Profile + listados RA/Xceed/Fever</li>
+          <li style="color:#888; border-bottom-color:transparent;">Brand kit: paleta, tipografía, templates Canva</li>
+        </ul>
+      </div>
+      <div class="card-dark">
+        <div style="color:#b8935a; font-size:11px; letter-spacing:0.1em; margin-bottom:8px;">Semana 2</div>
+        <ul class="list-check" style="color:#666;">
+          <li style="color:#888; border-bottom-color:#2a2a2a;">Sesión fotográfica venue — golden hour, atmospheric</li>
+          <li style="color:#888; border-bottom-color:#2a2a2a;">Teaser "Something is coming to Serrano"</li>
+          <li style="color:#888; border-bottom-color:#2a2a2a;">Primera campaña Meta Ads TOF (video views)</li>
+          <li style="color:#888; border-bottom-color:transparent;">Reclutamiento Efímero Collective (8–12 micro)</li>
+        </ul>
+      </div>
+      <div class="card-dark">
+        <div style="color:#b8935a; font-size:11px; letter-spacing:0.1em; margin-bottom:8px;">Semana 3 — Edición 0 (Lanzamiento)</div>
+        <ul class="list-check" style="color:#666;">
+          <li style="color:#888; border-bottom-color:#2a2a2a;">Solo invitados: prensa, influencers, embajadoras, tastemakers</li>
+          <li style="color:#888; border-bottom-color:#2a2a2a;">80–100 personas · DJ headliner · Barra libre 1ª hora</li>
+          <li style="color:#888; border-bottom-color:#2a2a2a;">Objetivo: 20+ piezas de contenido en 48h</li>
+          <li style="color:#888; border-bottom-color:transparent;">Primera newsletter: "Welcome to the Society"</li>
+        </ul>
+      </div>
+      <div class="card-dark">
+        <div style="color:#b8935a; font-size:11px; letter-spacing:0.1em; margin-bottom:8px;">Semana 4 — Edición 1 (Público)</div>
+        <ul class="list-check" style="color:#666;">
+          <li style="color:#888; border-bottom-color:#2a2a2a;">Tickets abiertos — early-bird €12–15</li>
+          <li style="color:#888; border-bottom-color:#2a2a2a;">Meta Ads BOF activados</li>
+          <li style="color:#888; border-bottom-color:#2a2a2a;">Primer contacto con rooftops y restaurantes partners</li>
+          <li style="color:#888; border-bottom-color:transparent;">Inicio de todas las series de contenido recurrente</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fase 2 -->
+  <div style="margin-bottom:40px;">
+    <div style="font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:#b8935a; margin-bottom:20px;">Fase 2 · Growth · Semanas 5–8</div>
+    <div class="grid2">
+      <div class="card-dark">
+        <div style="color:#b8935a; font-size:11px; letter-spacing:0.1em; margin-bottom:8px;">Semanas 5–6</div>
+        <ul class="list-check" style="color:#666;">
+          <li style="color:#888; border-bottom-color:#2a2a2a;">Análisis de KPIs ediciones 0 y 1: demografía, CPA, creatividades</li>
+          <li style="color:#888; border-bottom-color:#2a2a2a;">Edición 2: primer DJ femenina en lineup</li>
+          <li style="color:#888; border-bottom-color:#2a2a2a;">QR de Efímero en cartas de rooftops partners</li>
+          <li style="color:#888; border-bottom-color:transparent;">Edición 3: beta mesa VIP (€150 lanzamiento)</li>
+        </ul>
+      </div>
+      <div class="card-dark">
+        <div style="color:#b8935a; font-size:11px; letter-spacing:0.1em; margin-bottom:8px;">Semanas 7–8</div>
+        <ul class="list-check" style="color:#666;">
+          <li style="color:#888; border-bottom-color:#2a2a2a;">Edición 4: temática especial + influencer mid-tier (€300–500)</li>
+          <li style="color:#888; border-bottom-color:#2a2a2a;">Activación marca de spirits (Tanqueray o similar)</li>
+          <li style="color:#888; border-bottom-color:#2a2a2a;">Activación IE University: IEUSG + embajadores campus</li>
+          <li style="color:#888; border-bottom-color:transparent;">Primer giveaway de engagement en IG</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fase 3 -->
+  <div>
+    <div style="font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:#7a5a9a; margin-bottom:20px;">Fase 3 · Consolidation · Semanas 9–12</div>
+    <div class="grid2">
+      <div class="card-dark">
+        <div style="color:#b8935a; font-size:11px; letter-spacing:0.1em; margin-bottom:8px;">Semanas 9–10</div>
+        <ul class="list-check" style="color:#666;">
+          <li style="color:#888; border-bottom-color:#2a2a2a;">Lanzamiento "Efímero Inner Circle" (loyalty: 3 asistencias)</li>
+          <li style="color:#888; border-bottom-color:#2a2a2a;">Compilación mejores "20:30 Drops" — TikTok push viral</li>
+          <li style="color:#888; border-bottom-color:#2a2a2a;">Edición 7: DJ internacional invitado (€500–1.500 fee)</li>
+          <li style="color:#888; border-bottom-color:transparent;">Partnership afterparty: handoff 23:00 con pulsera de continuación</li>
+        </ul>
+      </div>
+      <div class="card-dark">
+        <div style="color:#b8935a; font-size:11px; letter-spacing:0.1em; margin-bottom:8px;">Semanas 11–12</div>
+        <ul class="list-check" style="color:#666;">
+          <li style="color:#888; border-bottom-color:#2a2a2a;">150–200 asistentes consistentes · email database &gt;600</li>
+          <li style="color:#888; border-bottom-color:#2a2a2a;">Planificación trimestral: residencias, ediciones especiales, Q2</li>
+          <li style="color:#888; border-bottom-color:#2a2a2a;">Review completa de los 3 meses — documentar aprendizajes</li>
+          <li style="color:#888; border-bottom-color:transparent;">"Efímero Society Q1 Report" — contenido aspiracional para comunidad</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ CIERRE ═══════════════════════════════ -->
+<div class="section page-break" style="text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:60vh;">
+  <div class="section-eyebrow">Visión a largo plazo</div>
+  <div style="font-size:42px; font-weight:300; color:var(--black); line-height:1.3; max-width:600px; margin:24px auto 32px; letter-spacing:-0.01em;">
+    Efímero no es un evento.<br>Es un <em style="font-style:normal; color:var(--gold);">movimiento cultural</em>.
+  </div>
+  <p style="max-width:540px; text-align:center; font-size:15px; line-height:1.8; color:var(--muted);">La palabra "efímero" es la mayor ventaja narrativa de la marca: cada edición es única, irrepetible, y no volverá. Esta urgencia existencial debe impregnar toda la comunicación. El modelo Circoloco lo demuestra: un evento de los lunes en un hangar de aeropuerto en Ibiza se convirtió en una marca global. La ambición de Efímero Society es ser para el tardeo madrileño lo que Circoloco fue para los lunes de Ibiza.</p>
+  <div class="divider" style="margin:40px auto;"></div>
+  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:40px; max-width:600px; text-align:left; margin:0 auto;">
+    <div><div style="font-size:11px; color:var(--gold); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:8px;">Horizonte 1 · Mes 1–3</div><div style="font-size:13px; color:var(--mid);">Evento recurrente. Comunidad en construcción. Social proof fundacional.</div></div>
+    <div><div style="font-size:11px; color:var(--gold); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:8px;">Horizonte 2 · Mes 4–8</div><div style="font-size:13px; color:var(--mid);">Marca con residencias, membresía digital y presencia mediática.</div></div>
+    <div><div style="font-size:11px; color:var(--gold); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:8px;">Horizonte 3 · Mes 9–12+</div><div style="font-size:13px; color:var(--mid);">Ecosistema: pop-ups, Barcelona / Ibiza, merchandise, playlist Spotify.</div></div>
+  </div>
+  <div style="margin-top:64px; font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:var(--light);">Efímero Society · Elevated Frequencies · Madrid 2026</div>
+</div>
+
+</body>
+</html>

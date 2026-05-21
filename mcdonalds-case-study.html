@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>McDonald's Spain ESG: Case Study | Diego Miní</title>
+    <meta name="description" content="Strategic ESG Proposal: McDonald's Spain. Research-led communications strategy to close the gap between environmental action and consumer perception. Case study by Diego Miní.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Global styles -->
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* ── Hero banner ── */
+        .case-hero-banner {
+            width: 100%;
+            height: 320px;
+            margin-top: var(--nav-height);
+            overflow: hidden;
+        }
+        .case-hero-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        /* ── Scoped case-study styles (light theme) ── */
+        .case-page {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem 4rem;
+        }
+
+        .case-breadcrumb {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-bottom: 2.5rem;
+            transition: color 0.2s;
+            font-weight: 600;
+        }
+        .case-breadcrumb:hover { color: var(--accent-red); }
+
+        .case-eyebrow {
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent-red);
+            margin-bottom: 1rem;
+            position: relative;
+            padding-bottom: 0.75rem;
+            font-family: var(--font-mono);
+        }
+        .case-eyebrow::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background: var(--accent-red);
+        }
+
+        .case-page h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            line-height: 1.1;
+            color: var(--accent-navy);
+            margin: 0 0 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: -0.03em;
+        }
+
+        .case-h1-sub {
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
+            font-weight: 300;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+        }
+
+        /* Meta bar */
+        .case-meta-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1rem;
+            background: var(--bg-alt);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .case-meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+        .case-meta-label {
+            font-size: 0.72rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+        }
+        .case-meta-value {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--accent-navy);
+        }
+
+        /* IP note */
+        .case-ip-note {
+            font-style: italic;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            border-left: 3px solid var(--accent-red);
+            padding: 0.75rem 1rem;
+            background: rgba(227,0,43,0.04);
+            border-radius: 0 4px 4px 0;
+            margin-bottom: 3rem;
+            line-height: 1.6;
+        }
+
+        /* Body sections */
+        .case-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .case-page h2 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent-navy);
+            margin: 0 0 0.75rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .case-page p {
+            font-size: 1rem;
+            line-height: 1.75;
+            color: var(--text-secondary);
+            margin: 0 0 1rem;
+        }
+
+        .case-page p:last-child { margin-bottom: 0; }
+
+        /* Bullet lists */
+        .case-list {
+            list-style: none;
+            padding: 0;
+            margin: 0.5rem 0 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+        .case-list li {
+            font-size: 0.97rem;
+            line-height: 1.65;
+            color: var(--text-secondary);
+            padding-left: 1.4rem;
+            position: relative;
+        }
+        .case-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.62em;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent-red);
+        }
+
+        /* Stat callout */
+        .case-stat-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        .case-stat {
+            background: var(--bg-alt);
+            border: 1px solid var(--border-color);
+            border-top: 3px solid var(--accent-red);
+            padding: 1rem 1.25rem;
+        }
+        .case-stat-value {
+            font-size: 1.9rem;
+            font-weight: 800;
+            font-family: var(--font-mono);
+            color: var(--accent-navy);
+            line-height: 1;
+            margin-bottom: 0.3rem;
+        }
+        .case-stat-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        /* ── NDA CTA box ── */
+        .case-cta-box {
+            background: var(--bg-alt);
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--accent-red);
+            border-radius: 0 0 4px 4px;
+            padding: 2.5rem;
+            margin-top: 4rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .case-cta-header { display: flex; flex-direction: column; gap: 0.5rem; }
+
+        .case-cta-eyebrow {
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent-red);
+            font-family: var(--font-mono);
+            position: relative;
+            padding-bottom: 0.6rem;
+        }
+        .case-cta-eyebrow::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background: var(--accent-red);
+        }
+
+        .case-cta-box h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent-navy);
+            margin: 0;
+        }
+
+        .case-cta-intro {
+            font-size: 0.97rem;
+            line-height: 1.75;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .case-cta-eyebrow-small {
+            font-size: 0.72rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            margin-bottom: 0.6rem;
+        }
+
+        .case-cta-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+        .case-cta-list li {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            padding-left: 1.4rem;
+            position: relative;
+        }
+        .case-cta-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.6em;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent-red);
+        }
+
+        /* Numbered list */
+        .case-cta-list-numbered {
+            counter-reset: cta-counter;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+        .case-cta-list-numbered li {
+            counter-increment: cta-counter;
+            padding-left: 1.75rem;
+            position: relative;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+        .case-cta-list-numbered li::before {
+            content: counter(cta-counter) ".";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--accent-red);
+            font-weight: 700;
+            font-size: 0.9rem;
+            font-family: var(--font-mono);
+        }
+
+        /* Buttons */
+        .case-cta-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .case-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0;
+            font-family: var(--font-main);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.15s;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .case-btn-primary {
+            background: var(--accent-red);
+            color: #fff;
+            border: 2px solid var(--accent-red);
+        }
+        .case-btn-primary:hover {
+            background: var(--accent-navy);
+            border-color: var(--accent-navy);
+            color: #fff;
+        }
+        .case-btn-secondary {
+            background: transparent;
+            color: var(--accent-navy);
+            border: 2px solid var(--accent-navy);
+        }
+        .case-btn-secondary:hover {
+            background: var(--accent-navy);
+            color: #fff;
+        }
+
+        .case-cta-footnote {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-style: italic;
+            margin: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .case-hero-banner { height: 200px; }
+            .case-page { padding: 2rem 1rem 3rem; }
+            .case-cta-box { padding: 1.5rem; }
+            .case-meta-bar { grid-template-columns: 1fr 1fr; }
+            .case-stat-row { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="logo">
+                <span class="logo-text">DM</span><span class="logo-dot">.</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#skills">Skills</a></li>
+                <li><a href="index.html#case-studies">Case Studies</a></li>
+                <li><a href="index.html#experience">Experience</a></li>
+                <li><a href="index.html#contact" class="btn-primary">Contact Me</a></li>
+            </ul>
+            <div class="mobile-menu-btn">
+                <i class="ph ph-list"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <div class="case-hero-banner">
+        <img src="McDonalds ESG.png" alt="McDonald's Spain ESG Strategy">
+    </div>
+
+    <main class="case-page">
+
+        <!-- Breadcrumb -->
+        <a href="index.html#case-studies" class="case-breadcrumb">
+            <i class="ph ph-arrow-left"></i> Back to case studies
+        </a>
+
+        <!-- Eyebrow -->
+        <div class="case-eyebrow">Case Study · ESG & Brand Management</div>
+
+        <!-- Title -->
+        <h1>Strategic ESG Proposal</h1>
+        <p class="case-h1-sub">McDonald's Spain</p>
+
+        <!-- Meta bar -->
+        <div class="case-meta-bar">
+            <div class="case-meta-item">
+                <span class="case-meta-label">Role</span>
+                <span class="case-meta-value">Team contributor · Researcher</span>
+            </div>
+            <div class="case-meta-item">
+                <span class="case-meta-label">Context</span>
+                <span class="case-meta-value">IE Business School · MSMC</span>
+            </div>
+            <div class="case-meta-item">
+                <span class="case-meta-label">Brief</span>
+                <span class="case-meta-value">Strategic ESG communications proposal</span>
+            </div>
+            <div class="case-meta-item">
+                <span class="case-meta-label">Team</span>
+                <span class="case-meta-value">7 students · 2025</span>
+            </div>
+        </div>
+
+        <!-- IP disclaimer -->
+        <p class="case-ip-note">
+            McDonald's wordmarks and brand visuals are not displayed on this public page. This was an academic team project; no engagement with McDonald's took place. The full deck is available on request under NDA.
+        </p>
+
+        <!-- The challenge -->
+        <div class="case-section">
+            <h2>The challenge</h2>
+            <p>McDonald's Spain holds the leading position in the Spanish quick-service restaurant market, with 630 locations, 70%+ locally sourced ingredients, and a recognized employer brand. Yet among Gen Z and Millennial consumers, the brand faced a growing perception gap: real environmental action, poorly communicated, losing the credibility battle against competitors that were louder, not better. The brief was to close that gap with a data-driven communications and brand strategy.</p>
+        </div>
+
+        <!-- Research foundation -->
+        <div class="case-section">
+            <h2>Research foundation</h2>
+            <p>The strategy was built on four layers of primary research conducted across Spain:</p>
+            <ul class="case-list">
+                <li><strong>Quantitative survey:</strong> 239 responses from Gen Z and Millennials (ages 18–45), measuring trust, awareness, and purchase behavior around sustainability claims</li>
+                <li><strong>Semi-structured interviews:</strong> 15 in-depth sessions (ages 20–40), exploring emotional responses to McDonald's sustainability messaging versus competitors</li>
+                <li><strong>Focus group:</strong> Generation Alpha (12-year-olds, Madrid), testing sustainability concepts and brand messaging comprehension</li>
+                <li><strong>Observational research:</strong> In-store fieldwork across McDonald's Spain locations, assessing visibility and clarity of environmental communications</li>
+            </ul>
+
+            <div class="case-stat-row">
+                <div class="case-stat">
+                    <div class="case-stat-value">239</div>
+                    <div class="case-stat-label">Survey responses from Gen Z and Millennials in Spain</div>
+                </div>
+                <div class="case-stat">
+                    <div class="case-stat-value">78.5%</div>
+                    <div class="case-stat-label">Expected QSRs to be environmentally responsible</div>
+                </div>
+                <div class="case-stat">
+                    <div class="case-stat-value">70%+</div>
+                    <div class="case-stat-label">McDonald's Spain ingredients sourced locally</div>
+                </div>
+                <div class="case-stat">
+                    <div class="case-stat-value">4.14/5</div>
+                    <div class="case-stat-label">Mean consumer expectation score for QSR sustainability</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key finding -->
+        <div class="case-section">
+            <h2>Key finding</h2>
+            <p>78.5% of respondents expected quick-service brands to act on sustainability. McDonald's ranked below key competitors (Burger King, KFC, Telepizza, Subway) in perceived environmental credibility, despite having the strongest actual programs. The perception gap was not about what McDonald's was doing; it was about what consumers could see and feel in the moment. The highest-traffic customer touchpoint (the ordering experience) was the most under-utilized channel for ESG communication.</p>
+        </div>
+
+        <!-- The concept -->
+        <div class="case-section">
+            <h2>The concept: gamified sustainability in the customer journey</h2>
+            <p>A gamified sustainability platform embedded in the ordering experience: connecting product choices, tray liner interactions, and app-based repeat visits to a visible, rewarding sustainability track tied to McDonald's loyalty program. The design principle: make sustainability participation the path of least resistance, not a separate campaign. Each touchpoint in the customer journey from ordering screen to packaging to app becomes a moment of environmental storytelling that accumulates into measurable brand affinity.</p>
+        </div>
+
+        <!-- Communications strategy -->
+        <div class="case-section">
+            <h2>Communications strategy</h2>
+            <p>The proposal delivered a full communications architecture across four areas:</p>
+            <ul class="case-list">
+                <li><strong>Audience mapping:</strong> Segmented messaging across Gen Z, Millennials, and Spanish families, each with distinct trust triggers, channel preferences, and sustainability expectations</li>
+                <li><strong>Messaging architecture:</strong> Shifted from claims-based ("we are sustainable") to evidence-based ("here's what happened at this restaurant this week") storytelling</li>
+                <li><strong>Channel plan:</strong> Prioritized in-store (ordering screens, packaging, tray liners), app (loyalty mechanics, progress tracking), and earned media (local supplier stories, community partnerships)</li>
+                <li><strong>KPI framework:</strong> Linked ESG participation rates, in-app engagement, and brand perception scores to measure the strategy's impact on trust and commercial performance</li>
+            </ul>
+        </div>
+
+        <!-- Competitive analysis -->
+        <div class="case-section">
+            <h2>Competitive context</h2>
+            <p>The proposal included a perception analysis benchmarking McDonald's against Burger King, KFC, Telepizza, and Subway across sustainability credibility, communication frequency, and consumer recall of specific initiatives. McDonald's led on actual programs but lagged on visibility, particularly among 18–34 consumers who form the core of the brand's growth segment in Spain.</p>
+        </div>
+
+        <!-- What this work demonstrates -->
+        <div class="case-section">
+            <h2>What this work demonstrates</h2>
+            <ul class="case-list">
+                <li>Primary research design across quantitative, qualitative, and observational methods</li>
+                <li>ESG positioning strategy for a high-visibility consumer brand under reputational pressure</li>
+                <li>Audience segmentation and stakeholder messaging across Gen Z, Millennials, and families</li>
+                <li>Brand perception gap analysis connecting research findings to actionable communications architecture</li>
+                <li>Competitive benchmarking and KPI design linking brand trust to commercial performance</li>
+            </ul>
+        </div>
+
+        <!-- NDA CTA -->
+        <aside class="case-cta-box">
+            <div class="case-cta-header">
+                <div class="case-cta-eyebrow">Want the full picture?</div>
+                <h3>Request the complete deck under NDA</h3>
+            </div>
+
+            <p class="case-cta-intro">
+                This page presents the strategic narrative. The full 57-page deck contains the complete research findings,
+                audience maps, messaging architecture, channel plan, gamification concept, and KPI framework.
+                Shared on request under a mutual NDA, typically for hiring conversations, partnership discussions,
+                or academic review.
+            </p>
+
+            <div class="case-cta-what-youll-see">
+                <div class="case-cta-eyebrow-small">What you'll get</div>
+                <ul class="case-cta-list">
+                    <li>Full primary research findings (239 surveys, 15 interviews, focus groups, observational)</li>
+                    <li>Gamified sustainability platform concept and customer journey mapping</li>
+                    <li>Audience segmentation and multi-generational messaging architecture</li>
+                    <li>Competitive perception analysis vs Burger King, KFC, Telepizza, and Subway</li>
+                    <li>KPI framework linking ESG participation to brand trust and commercial performance</li>
+                </ul>
+            </div>
+
+            <div class="case-cta-how-it-works">
+                <div class="case-cta-eyebrow-small">How it works</div>
+                <ol class="case-cta-list-numbered">
+                    <li>Email me at the link below with your role and the company / context.</li>
+                    <li>I send back a one-page mutual NDA (or accept yours).</li>
+                    <li>Once signed, you get the full deck and optional 20-minute walkthrough.</li>
+                </ol>
+            </div>
+
+            <div class="case-cta-buttons">
+                <a href="mailto:diegomini01@gmail.com?subject=McDonald%27s%20Spain%20ESG%20%E2%80%94%20Full%20deck%20request%20(NDA)&body=Hi%20Diego%2C%0A%0AI%27d%20like%20to%20review%20the%20full%20deck%20under%20NDA.%0A%0AContext%3A%20%5Byour%20role%20%2F%20company%20%2F%20purpose%5D%0A%0AThanks%21" class="case-btn case-btn-primary">
+                    <i class="ph ph-envelope"></i> Request deck access
+                </a>
+                <a href="https://linkedin.com/in/diego-mini/" target="_blank" class="case-btn case-btn-secondary">
+                    <i class="ph ph-linkedin-logo"></i> Connect on LinkedIn first
+                </a>
+            </div>
+
+            <p class="case-cta-footnote">
+                Typical response time: 24 hours on weekdays. For recruiters: please include the role and company in the subject line.
+            </p>
+        </aside>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="section-container">
+            <div class="footer-content">
+                <div class="logo">
+                    <span class="logo-text">DM</span><span class="logo-dot">.</span>
+                </div>
+                <p class="footer-copyright">&copy; 2026 Diego Miní. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
